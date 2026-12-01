@@ -345,28 +345,6 @@ pixo assets versions release \
     --lang "es"
 ```
 
-### Language Translations
-Currently working on text translations. Requires [Ollama](https://ollama.com/) to be installed and running.
-
-```bash
-# Pull translation model. Can choose any model and set with environment variable
-ollama pull icky/translate
-
-# Run ollama server
-ollama serve
-```
-
-In separate terminal
-```bash
-export LLM_MODEL=icky/translate # if using different model
-
-# Translate an asset to a specific language
-pixo assets translate \
-    --name "title" \
-    --from "en" \
-    --to "es"
-```
-
 
 ## Sessions
 
@@ -731,4 +709,3 @@ Successful Connections:    5
 Matching Errors:           0
 Matches Received:          5
 Gameservers Received:      1
-```
