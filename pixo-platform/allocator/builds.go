@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -22,6 +23,7 @@ type Workflow struct {
 	Name      string    `json:"name"`
 	Status    string    `json:"status"`
 	CreatedAt time.Time `json:"createdAt"`
+	ModuleID  *int      `json:"moduleId,omitempty"`
 }
 
 // Log represents a log line from a build workflow
@@ -95,4 +97,22 @@ func (a *Client) GetBuildWorkflowLogs(workflowName string) (chan *Log, error) {
 	}()
 
 	return logs, nil
+}
+
+// StreamBuildWorkflowLogs returns the allocator's raw server-sent event stream of a build workflow's logs.
+// The caller must close it.
+func (a *Client) StreamBuildWorkflowLogs(ctx context.Context, workflowName string) (io.ReadCloser, error) {
+	path := fmt.Sprintf("build/workflows/%s/logs", url.PathEscape(workflowName))
+
+	res, err := a.Get(ctx, path)
+	if err != nil {
+		return nil, err
+	}
+
+	if res.StatusCode != http.StatusOK {
+		_ = res.Body.Close()
+		return nil, fmt.Errorf("received status code %d when streaming build workflow logs", res.StatusCode)
+	}
+
+	return res.Body, nil
 }
