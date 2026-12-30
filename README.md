@@ -18,3 +18,14 @@ go get github.com/PixoVR/pixo-golang-clients/pixo-platform@latest
 # VertexAI SDK
 go get github.com/PixoVR/pixo-golang-clients/vertex-ai@latest
 ```
+
+## Private Go modules
+
+`pixo-golang-clients` and `pixo-golang-server-utilities` are private. Sign in with `gh auth login`, then run once:
+
+```bash
+go env -w GOPRIVATE="$(go env GOPRIVATE),github.com/PixoVR/pixo-golang-clients,github.com/PixoVR/pixo-golang-server-utilities"
+gh auth setup-git
+```
+
+The `make` targets that build Docker images pass your `gh` token to the build. CI and Cloud Build use the `pixo-go-modules-read` GitHub App.

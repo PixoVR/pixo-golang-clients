@@ -55,7 +55,7 @@ mutate:
 .PHONY: image
 image:
 	@echo "🐳 Building Docker image..."
-	@docker build .. -t ${NAME} -f ./Dockerfile
+	@token=$$(gh auth token) && GH_TOKEN=$$token docker build --secret id=gh_token,env=GH_TOKEN .. -t ${NAME} -f ./Dockerfile
 
 
 .PHONY: container
